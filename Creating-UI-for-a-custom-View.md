@@ -64,7 +64,7 @@ Some things to note:
 
 ### 4. Implement a ViewHolderFactory for your view
 The role of the ViewHolderFactory is to create instances of your custom `FusionViewHolder` class whenever the UI requires it.
-As you might expect by now, your ViewHolderFactory must inherit from `com.cube.fusion.android.core.holder.factory.ViewHolderFactory`, as seen in the [example `CardViewHolder`](https://github.com/3sidedcube/Android-Fusion-AndroidUi/blob/main/demoapp/src/main/java/com/cube/fusion/android/demoapp/holder/CardViewHolder.kt:
+As you might expect by now, your ViewHolderFactory must inherit from `com.cube.fusion.android.core.holder.factory.ViewHolderFactory`, as seen in the [example `CardViewHolder`](https://github.com/3sidedcube/Android-Fusion-AndroidUi/blob/main/demoapp/src/main/java/com/cube/fusion/android/demoapp/holder/CardViewHolder.kt):
 
 ```kotlin
 import com.cube.fusion.android.core.holder.factory.FusionViewHolderFactory
