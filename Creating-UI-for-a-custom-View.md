@@ -79,12 +79,37 @@ class CardViewHolder(private val binding: CardViewBinding) : FusionViewHolder<Ca
     /* ... */
 }
 ```
-The ViewHolderFactory simply needs to implement the createViewHolder method, in which the custom view is inflated in the parent ViewGroup (again, using ViewBinding makes this process simple) and an instance of the custom ViewHolder for this inflated view is returned.
+The ViewHolderFactory simply needs to implement the `createViewHolder()` method, in which the custom view is inflated in the parent `ViewGroup` (again, using ViewBinding makes this process simple) and an instance of the custom ViewHolder for this inflated view is returned.
 
-If you are choosing not to use ViewBinding, your `createViewHolder()` method will have to manually inflate the relevant layout, and pass the necessary reference view(s) via the ViewHolder constructor.
+If you are choosing not to use ViewBinding, your `createViewHolder()` method will have to manually inflate the relevant layout, and pass the necessary reference view(s) via the `FusionViewHolder` constructor.
 
 Typically, as it only requires a couple of lines of code, we tend to include the ViewHolderFactory as a class within the custom ViewHolder, as seen in the example Card ViewHolderFactory.
 
 ### 5. Register a ViewResolver for your view
 
-TODO: write this up after registering refactor
+When setting up the `AndroidFusionConfig` for your app, you will need to register a `ViewResolver` to the config's `resolvers` for this custom view.
+
+This resolver should return the custom Model class in `resolveView()`, and the custom ViewHolderFactory in `resolveViewHolder()`.
+
+Most of the time, using the `DefaultViewResolver` implementation should suffice.
+
+The key to register for the `ViewResolver` should be the expected class name from the JSON data.
+
+Take as an example, the registering of the custom `Card` view in the [example app](https://github.com/3sidedcube/Android-Fusion-AndroidUi/blob/main/demoapp/src/main/java/com/cube/fusion/android/demoapp/activity/ContentActivityImpl.kt):
+```kotlin
+override val fusionConfig: AndroidFusionConfig = run {
+		val resolvers = ViewHelper.getDefaultViewResolvers().apply {
+			put("Card", DefaultViewResolver(Card::class.java, CardViewHolder.Factory::class.java))
+		}
+		AndroidFusionConfig(
+			/* ... */
+			resolvers = resolvers
+		)
+	}
+```
+
+Here, the default set of `ViewResolver`s is constructed, and then the custom view is additionally registered.
+
+Note that, when constructing some of the other elements of the `AndroidFusionConfig`, it may be necessary to pass either `resolvers` or `resolvers.values`.
+
+You should ensure all custom views are registered _before_ passing the map of resolvers (or any properties calculated from it) to any other methods or object constructors, otherwise your custom view may not work as intended.
